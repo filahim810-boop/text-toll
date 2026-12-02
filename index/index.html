@@ -3,94 +3,598 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TEXT TOOLS - Free Online Text Tools</title>
-<meta name="description" content="Free online text tools. Count words, count characters and convert text case instantly.">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Free online text tools to count, clean, convert and organize your text. Fast, simple and private.">
+<title>Text Tools — Free Online Text Utilities</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#20243a}
-header{background:#172554;color:white;padding:25px 8%;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{color:#cbd5e1}
-main{max-width:900px;margin:35px auto;padding:20px}
-.panel{background:white;padding:25px;border-radius:14px;box-shadow:0 4px 18px #0000000d;margin-bottom:22px}
-textarea{width:100%;height:160px;padding:15px;border:1px solid #ccd3e0;border-radius:9px;font-size:16px;resize:vertical}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
-.stat{background:#eff6ff;padding:15px;border-radius:9px;flex:1;text-align:center;min-width:100px}
-.stat strong{display:block;font-size:25px;color:#2563eb}
-button,select{padding:12px 16px;border:0;border-radius:8px;background:#2563eb;color:white;cursor:pointer;margin:5px}
-button:hover{background:#1d4ed8}
-select{background:#e5e7eb;color:#20243a}
-footer{text-align:center;padding:25px;color:#64748b}
+:root{
+  --bg:#0b1020;
+  --panel:#121a2e;
+  --panel2:#18233c;
+  --text:#f5f7ff;
+  --muted:#a3aec7;
+  --purple:#8b5cf6;
+  --blue:#38bdf8;
+  --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin:auto}
+
+/* NAVIGATION */
+nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(11,16,32,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  height:75px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#a78bfa}
+.nav-links{display:flex;gap:28px;color:var(--muted);font-size:14px}
+.nav-links a:hover{color:white}
+.nav-btn{
+  background:linear-gradient(120deg,#7c3aed,#4f46e5);
+  padding:10px 18px;border-radius:10px;font-size:13px;
+  font-weight:700;
+}
+
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  padding:100px 0 85px;text-align:center;
+}
+.hero:before{
+  content:"";position:absolute;width:550px;height:550px;
+  background:#7139dd;filter:blur(150px);opacity:.19;
+  top:-300px;left:50%;transform:translateX(-50%);
+}
+.hero-content{position:relative;z-index:1}
+.eyebrow{
+  display:inline-block;padding:8px 15px;
+  border:1px solid rgba(167,139,250,.3);
+  background:rgba(139,92,246,.1);
+  color:#c4b5fd;border-radius:30px;font-size:12px;
+  font-weight:700;margin-bottom:25px;
+}
+.hero h1{
+  font-size:clamp(38px,7vw,72px);
+  line-height:1.08;letter-spacing:-3px;
+  max-width:850px;margin:0 auto 22px;
+}
+.gradient{
+  background:linear-gradient(100deg,#a78bfa,#38bdf8);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+.hero p{
+  color:var(--muted);font-size:17px;
+  max-width:620px;margin:0 auto 32px;
+}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.primary,.secondary{
+  padding:14px 23px;border-radius:11px;font-weight:800;
+  border:1px solid var(--border);
+}
+.primary{background:linear-gradient(120deg,#8b5cf6,#4f46e5);color:white}
+.secondary{background:var(--panel);color:white}
+.primary:hover,.secondary:hover{transform:translateY(-2px)}
+
+/* STATS */
+.stats{
+  display:flex;justify-content:center;gap:50px;
+  flex-wrap:wrap;padding:25px 0 60px;
+}
+.stat strong{display:block;font-size:23px}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* SECTIONS */
+.section{padding:65px 0}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font-size:clamp(27px,4vw,38px);letter-spacing:-1px}
+.section-head p{color:var(--muted);margin-top:9px}
+
+/* SEARCH */
+.search-wrap{max-width:620px;margin:0 auto 25px;position:relative}
+.search-wrap input{
+  width:100%;padding:17px 20px 17px 48px;
+  background:var(--panel);border:1px solid var(--border);
+  color:white;border-radius:13px;outline:none;
+}
+.search-wrap input:focus{border-color:var(--purple)}
+.search-icon{position:absolute;left:17px;top:13px;font-size:20px}
+
+/* FILTERS */
+.filters{
+  display:flex;justify-content:center;gap:9px;
+  flex-wrap:wrap;margin-bottom:32px;
+}
+.filter{
+  background:var(--panel);border:1px solid var(--border);
+  color:var(--muted);padding:8px 16px;border-radius:25px;
+  font-size:13px;
+}
+.filter.active,.filter:hover{
+  color:white;background:#33245d;border-color:#8b5cf6;
+}
+
+/* TOOL CARDS */
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+.tool-card{
+  background:linear-gradient(145deg,#151e33,#11182a);
+  border:1px solid var(--border);border-radius:16px;
+  padding:24px;text-align:left;transition:.25s;
+  color:white;min-height:190px;
+}
+.tool-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(167,139,250,.6);
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+.tool-icon{
+  width:48px;height:48px;display:grid;place-items:center;
+  background:rgba(139,92,246,.15);border-radius:13px;
+  font-size:23px;margin-bottom:17px;
+}
+.tool-card h3{font-size:17px;margin-bottom:7px}
+.tool-card p{color:var(--muted);font-size:13px}
+.open-label{display:block;color:#a78bfa;font-size:12px;margin-top:17px;font-weight:800}
+
+/* TOOL WORKSPACE */
+.workspace{
+  display:none;background:var(--panel);
+  border:1px solid var(--border);border-radius:18px;
+  padding:28px;margin-top:35px;
+}
+.workspace.show{display:block}
+.workspace-top{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;margin-bottom:20px;
+}
+.close-btn{
+  background:#26334d;color:white;border:0;
+  border-radius:8px;padding:8px 13px;
+}
+textarea{
+  display:block;width:100%;min-height:170px;
+  resize:vertical;padding:17px;
+  background:#0b1224;border:1px solid var(--border);
+  color:white;border-radius:11px;outline:none;
+}
+textarea:focus{border-color:var(--purple)}
+.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.action{
+  border:0;background:#7144dc;color:white;
+  padding:11px 17px;border-radius:9px;font-weight:700;
+}
+.action.alt{background:#26334d}
+.result{
+  color:#b9c5dc;font-size:14px;margin-top:15px;
+  min-height:25px;overflow-wrap:anywhere;
+}
+.counter-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin-top:16px;
+}
+.counter{
+  background:#0b1224;border:1px solid var(--border);
+  padding:14px;border-radius:10px;text-align:center;
+}
+.counter strong{display:block;color:#a78bfa;font-size:25px}
+.counter span{font-size:12px;color:var(--muted)}
+
+/* ABOUT */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:35px;
+  align-items:center;
+}
+.about-box{
+  background:linear-gradient(145deg,#21174a,#142b43);
+  border:1px solid var(--border);padding:35px;
+  border-radius:20px;
+}
+.about-box .big-icon{font-size:65px}
+.about-copy p{color:var(--muted);margin-top:15px}
+.feature-list{display:grid;gap:13px;margin-top:22px}
+.feature{display:flex;gap:12px;align-items:center;font-size:14px}
+
+/* FAQ */
+.faq-list{max-width:760px;margin:auto;display:grid;gap:12px}
+details{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:17px 20px;
+}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);font-size:14px;margin-top:12px}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:35px 0;color:var(--muted);font-size:13px;
+}
+.footer-inner{
+  display:flex;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+}
+footer a:hover{color:white}
+.no-results{text-align:center;color:var(--muted);grid-column:1/-1;padding:30px}
+
+@media(max-width:800px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .about-grid{grid-template-columns:1fr}
+ .nav-links{gap:13px}
+}
+@media(max-width:520px){
+ .grid{grid-template-columns:1fr}
+ .hero{padding:75px 0 55px}
+ .hero h1{letter-spacing:-1.5px}
+ .stats{gap:23px}
+ .nav-inner{height:65px}
+ .nav-links{display:none}
+ .workspace{padding:18px}
+ .counter-grid{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
+
 <body>
-<header>
-<h1>TEXT TOOLS</h1>
-<p>Free and simple online text tools</p>
+
+<nav>
+ <div class="container nav-inner">
+  <a href="#" class="logo">TEXT<span>TOOLS.</span></a>
+  <div class="nav-links">
+   <a href="#tools">Tools</a>
+   <a href="#about">About</a>
+   <a href="#faq">FAQ</a>
+  </div>
+  <a class="nav-btn" href="#tools">Explore Tools ↗</a>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="container hero-content">
+  <span class="eyebrow">✦ YOUR FREE TEXT TOOLKIT</span>
+  <h1>Everything you need to <span class="gradient">work with text.</span></h1>
+  <p>
+   Count, convert, clean and organize your text with simple,
+   powerful tools. Everything you need in one place.
+  </p>
+  <div class="hero-actions">
+   <a class="primary" href="#tools">Explore all tools →</a>
+   <a class="secondary" href="#about">Discover more</a>
+  </div>
+ </div>
 </header>
 
-<main>
-<section class="panel">
-<h2>Word & Character Counter</h2>
-<p>Write or paste your text below:</p>
-<textarea id="text" placeholder="Start typing or paste your text here..."></textarea>
-<div class="stats">
-<div class="stat"><strong id="words">0</strong>Words</div>
-<div class="stat"><strong id="chars">0</strong>Characters</div>
-<div class="stat"><strong id="spaces">0</strong>Characters without spaces</div>
+<div class="container stats">
+ <div class="stat"><strong>9+</strong><span>Useful text tools</span></div>
+ <div class="stat"><strong>100%</strong><span>Free to use</span></div>
+ <div class="stat"><strong>0</strong><span>Registration required</span></div>
 </div>
+
+<main>
+<section class="section" id="tools">
+ <div class="container">
+  <div class="section-head">
+   <h2>Explore our <span class="gradient">tools</span></h2>
+   <p>Choose a tool and get your work done in seconds.</p>
+  </div>
+
+  <div class="search-wrap">
+   <span class="search-icon">⌕</span>
+   <input id="search" type="search" placeholder="Search for a tool...">
+  </div>
+
+  <div class="filters">
+   <button class="filter active" data-filter="all">All tools</button>
+   <button class="filter" data-filter="count">Text counting</button>
+   <button class="filter" data-filter="convert">Conversion</button>
+   <button class="filter" data-filter="clean">Text cleaning</button>
+   <button class="filter" data-filter="other">Other tools</button>
+  </div>
+
+  <div class="grid" id="toolGrid">
+   <button class="tool-card" data-tool="counter" data-category="count">
+    <div class="tool-icon">🔢</div>
+    <h3>Word Counter</h3>
+    <p>Count words, characters and spaces instantly.</p>
+    <span class="open-label">Open tool →</span>
+   </button>
+   <button class="tool-card" data-tool="case" data-category="convert">
+    <div class="tool-icon">🔠</div>
+    <h3>Case Converter</h3>
+    <p>Change your text to uppercase, lowercase or title case.</p>
+    <span class="open-label">Open tool →</span>
+   </button>
+   <button class="tool-card" data-tool="clean" data-category="clean">
+    <div class="tool-icon">🧹</div>
+    <h3>Text Cleaner</h3>
+    <p>Remove extra spaces and clean messy text.</p>
+    <span class="open-label">Open tool →</span>
+   </button>
+   <button class="tool-card" data-tool="fancy" data-category="convert">
+    <div class="tool-icon">✨</div>
+    <h3>Fancy Text Generator</h3>
+    <p>Create stylish Unicode text for social media.</p>
+    <span class="open-label">Open tool →</span>
+   </button>
+   <button class="tool-card" data-tool="duplicate" data-category="clean">
+    <div class="tool-icon">📋</div>
+    <h3>Remove Duplicate Lines</h3>
+    <p>Find and remove repeated lines from your text.</p>
+    <span class="open-label">Open tool →</span>
+   </button>
+   <button class="tool-card" data-tool="sort" data-category="other">
+    <div class="tool-icon">↕️</div>
+    <h3>Sort Lines</h3>
+    <p>Arrange your lines alphabetically.</p>
+    <span class="open-label">Open tool →</span>
+   </button>
+   <button class="tool-card" data-tool="slug" data-category="convert">
+    <div class="tool-icon">🔗</div>
+    <h3>Slug Generator</h3>
+    <p>Turn titles into clean URL-friendly text.</p>
+    <span class="open-label">Open tool →</span>
+   </button>
+   <button class="tool-card" data-tool="reverse" data-category="other">
+    <div class="tool-icon">🔄</div>
+    <h3>Text Reverser</h3>
+    <p>Reverse your text with one click.</p>
+    <span class="open-label">Open tool →</span>
+   </button>
+   <button class="tool-card" data-tool="character" data-category="count">
+    <div class="tool-icon">🔡</div>
+    <h3>Character Counter</h3>
+    <p>Check the exact number of characters in your text.</p>
+    <span class="open-label">Open tool →</span>
+   </button>
+  </div>
+
+  <div class="workspace" id="workspace">
+   <div class="workspace-top">
+    <h2 id="toolTitle">Tool</h2>
+    <button class="close-btn" id="closeTool">✕ Close</button>
+   </div>
+   <textarea id="toolInput" placeholder="Type or paste your text here..."></textarea>
+   <div id="counterGrid" class="counter-grid" style="display:none">
+    <div class="counter"><strong id="wordCount">0</strong><span>Words</span></div>
+    <div class="counter"><strong id="charCount">0</strong><span>Characters</span></div>
+    <div class="counter"><strong id="spaceCount">0</strong><span>Without spaces</span></div>
+   </div>
+   <div class="action-row" id="actions"></div>
+   <div class="result" id="result" aria-live="polite"></div>
+  </div>
+ </div>
 </section>
 
-<section class="panel">
-<h2>Case Converter</h2>
-<textarea id="convert" placeholder="Enter text to convert..."></textarea>
-<br>
-<button onclick="changeCase('upper')">UPPERCASE</button>
-<button onclick="changeCase('lower')">lowercase</button>
-<button onclick="changeCase('title')">Title Case</button>
-<button onclick="copyText()">Copy Text</button>
+<section class="section" id="about">
+ <div class="container about-grid">
+  <div class="about-copy">
+   <span class="eyebrow">ABOUT TEXT TOOLS</span>
+   <h2 style="font-size:36px;line-height:1.2">A smarter way to work with <span class="gradient">your words.</span></h2>
+   <p>
+    TEXT TOOLS is a collection of simple online utilities
+    designed to make everyday text tasks faster and easier.
+    Whether you are a student, writer, creator or professional,
+    our tools help you get things done without complicated steps.
+   </p>
+   <div class="feature-list">
+    <div class="feature">⚡ Fast and easy to use</div>
+    <div class="feature">🔒 Text processed directly in your browser</div>
+    <div class="feature">🌍 Accessible from phone and computer</div>
+    <div class="feature">🆓 Free tools without registration</div>
+   </div>
+  </div>
+  <div class="about-box">
+   <div class="big-icon">✦</div>
+   <h2>Simple tools. Better productivity.</h2>
+   <p style="color:#c5cce0;margin-top:12px">
+    Everything you need to count, convert, clean and organize
+    text — all in one convenient place.
+   </p>
+  </div>
+ </div>
 </section>
 
-<section class="panel">
-<h2>Text Cleaner</h2>
-<p>Remove unnecessary spaces from your text.</p>
-<button onclick="cleanText()">Clean Text</button>
+<section class="section" id="faq">
+ <div class="container">
+  <div class="section-head">
+   <h2>Frequently asked <span class="gradient">questions</span></h2>
+   <p>Some answers to help you get started.</p>
+  </div>
+  <div class="faq-list">
+   <details>
+    <summary>Are these tools free?</summary>
+    <p>Yes. You can use the available tools for free without creating an account.</p>
+   </details>
+   <details>
+    <summary>Do I need to install anything?</summary>
+    <p>No. The tools work directly in your web browser.</p>
+   </details>
+   <details>
+    <summary>Is my text uploaded to a server?</summary>
+    <p>The tools on this page process your text locally in your browser. Your text is not sent to our server by these tools.</p>
+   </details>
+   <details>
+    <summary>Can I use the website on my phone?</summary>
+    <p>Yes. The website is designed to work on mobile phones, tablets and computers.</p>
+   </details>
+  </div>
+ </div>
 </section>
 </main>
 
 <footer>
-<p>TEXT TOOLS - Free online tools for everyone.</p>
+ <div class="container footer-inner">
+  <div>
+   <a href="#" class="logo">TEXT<span>TOOLS.</span></a>
+   <p style="margin-top:8px">Free tools for better text.</p>
+  </div>
+  <div>© <span id="year"></span> TEXT TOOLS. All rights reserved.</div>
+  <div><a href="#tools">Tools</a> · <a href="#about">About</a> · <a href="#faq">FAQ</a></div>
+ </div>
 </footer>
 
 <script>
-const text = document.getElementById('text');
+const input=document.getElementById('toolInput');
+const workspace=document.getElementById('workspace');
+const actions=document.getElementById('actions');
+const result=document.getElementById('result');
+const title=document.getElementById('toolTitle');
+const counterGrid=document.getElementById('counterGrid');
+let currentTool='';
 
-text.addEventListener('input', () => {
-const value = text.value;
-document.getElementById('words').textContent =
-value.trim() ? value.trim().split(/\s+/).length : 0;
-document.getElementById('chars').textContent = value.length;
-document.getElementById('spaces').textContent =
-value.replace(/\s/g, '').length;
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const tools={
+ counter:{title:'Word Counter',buttons:[]},
+ character:{title:'Character Counter',buttons:[]},
+ case:{title:'Case Converter',buttons:[
+  ['UPPERCASE',()=>input.value=input.value.toUpperCase()],
+  ['lowercase',()=>input.value=input.value.toLowerCase()],
+  ['Title Case',()=>input.value=input.value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())]
+ ]},
+ clean:{title:'Text Cleaner',buttons:[
+  ['Clean spaces',()=>input.value=input.value.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim()],
+  ['Remove empty lines',()=>input.value=input.value.split('\n').filter(x=>x.trim()).join('\n')]
+ ]},
+ fancy:{title:'Fancy Text Generator',buttons:[
+  ['Bold',()=>fancyText('bold')],
+  ['Italic',()=>fancyText('italic')],
+  ['Double Struck',()=>fancyText('double')]
+ ]},
+ duplicate:{title:'Remove Duplicate Lines',buttons:[
+  ['Remove duplicates',()=>input.value=[...new Set(input.value.split('\n'))].join('\n')]
+ ]},
+ sort:{title:'Sort Lines',buttons:[
+  ['A → Z',()=>input.value=input.value.split('\n').sort((a,b)=>a.localeCompare(b)).join('\n')],
+  ['Z → A',()=>input.value=input.value.split('\n').sort((a,b)=>b.localeCompare(a)).join('\n')]
+ ]},
+ slug:{title:'Slug Generator',buttons:[
+  ['Generate slug',()=>input.value=input.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')]
+ ]},
+ reverse:{title:'Text Reverser',buttons:[
+  ['Reverse text',()=>input.value=Array.from(input.value).reverse().join('')]
+ ]}
+};
+
+function fancyText(style){
+ const ranges={
+  bold:[0x1D5D4,0x1D5EE,0x1D7EC],
+  italic:[0x1D608,0x1D622,null],
+  double:[0x1D538,0x1D552,0x1D7D8]
+ };
+ const r=ranges[style];
+ input.value=Array.from(input.value).map(c=>{
+  let code=c.codePointAt(0);
+  if(code>=65&&code<=90)return String.fromCodePoint(r[0]+code-65);
+  if(code>=97&&code<=122)return String.fromCodePoint(r[1]+code-97);
+  if(code>=48&&code<=57&&r[2])return String.fromCodePoint(r[2]+code-48);
+  return c;
+ }).join('');
+}
+
+function updateCounter(){
+ const v=input.value;
+ document.getElementById('wordCount').textContent=v.trim()?v.trim().split(/\s+/).length:0;
+ document.getElementById('charCount').textContent=Array.from(v).length;
+ document.getElementById('spaceCount').textContent=Array.from(v.replace(/\s/g,'')).length;
+}
+input.addEventListener('input',()=>{
+ if(currentTool==='counter'||currentTool==='character')updateCounter();
 });
 
-function changeCase(type) {
-const field = document.getElementById('convert');
-if(type === 'upper') field.value = field.value.toUpperCase();
-if(type === 'lower') field.value = field.value.toLowerCase();
-if(type === 'title') field.value = field.value.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-}
+document.querySelectorAll('.tool-card').forEach(card=>{
+ card.addEventListener('click',()=>{
+  currentTool=card.dataset.tool;
+  const t=tools[currentTool];
+  title.textContent=t.title;
+  input.value='';
+  result.textContent='';
+  input.placeholder='Type or paste your text here...';
+  counterGrid.style.display=(currentTool==='counter'||currentTool==='character')?'grid':'none';
+  actions.innerHTML='';
+  t.buttons.forEach(([label,fn])=>{
+   const b=document.createElement('button');
+   b.className='action';
+   b.textContent=label;
+   b.addEventListener('click',()=>{
+    fn();
+    updateCounter();
+    result.textContent='Done! Your text has been updated.';
+   });
+   actions.appendChild(b);
+  });
+  const copy=document.createElement('button');
+  copy.className='action alt';
+  copy.textContent='Copy text';
+  copy.addEventListener('click',async()=>{
+   try{
+    await navigator.clipboard.writeText(input.value);
+    result.textContent='Text copied successfully!';
+   }catch(e){result.textContent='Please select and copy the text manually.'}
+  });
+  actions.appendChild(copy);
+  if(currentTool==='counter'||currentTool==='character')updateCounter();
+  workspace.classList.add('show');
+  workspace.scrollIntoView({behavior:'smooth',block:'center'});
+ });
+});
 
-function copyText() {
-const field = document.getElementById('convert');
-navigator.clipboard.writeText(field.value);
-alert('Text copied!');
-}
+document.getElementById('closeTool').addEventListener('click',()=>{
+ workspace.classList.remove('show');
+});
 
-function cleanText() {
-const field = document.getElementById('convert');
-field.value = field.value.replace(/\s+/g, ' ').trim();
+const search=document.getElementById('search');
+let activeFilter='all';
+
+function filterCards(){
+ const q=search.value.toLowerCase();
+ let count=0;
+ document.querySelectorAll('.tool-card').forEach(card=>{
+  const matchText=card.innerText.toLowerCase().includes(q);
+  const matchFilter=activeFilter==='all'||card.dataset.category===activeFilter;
+  const show=matchText&&matchFilter;
+  card.style.display=show?'block':'none';
+  if(show)count++;
+ });
+ let empty=document.getElementById('emptyMessage');
+ if(!count){
+  if(!empty){
+   empty=document.createElement('div');
+   empty.id='emptyMessage';
+   empty.className='no-results';
+   document.getElementById('toolGrid').appendChild(empty);
+  }
+  empty.textContent='No tools found. Try another search.';
+ }else if(empty){empty.remove()}
 }
+search.addEventListener('input',filterCards);
+
+document.querySelectorAll('.filter').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  activeFilter=button.dataset.filter;
+  filterCards();
+ });
+});
 </script>
 </body>
 </html>
